@@ -79,6 +79,8 @@ export function findBox(input: Uint8Array, boxName: string, offset: number) {
     const box = readBox(input, offset)
     if (!box) break
     if (box.name === boxName) return box
-    offset += box.size
+    // If box.size is 0, force-advance by the 8-byte box header so the scan
+    // can't stall on a corrupt/malicious box.
+    offset += box.size > 0 ? box.size : 8
   }
 }

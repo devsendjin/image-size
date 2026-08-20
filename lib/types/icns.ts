@@ -103,6 +103,7 @@ export const ICNS: IImage = {
 
     while (imageOffset < fileLength && imageOffset < inputLength) {
       imageHeader = readImageHeader(input, imageOffset)
+      if (imageHeader[1] <= 0) break
       imageSize = getImageSize(imageHeader[0])
       imageOffset += imageHeader[1]
       result.images.push(imageSize)

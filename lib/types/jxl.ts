@@ -18,12 +18,12 @@ function extractCodestream(input: Uint8Array): Uint8Array | undefined {
 }
 
 /** Extracts partial codestreams from jxlp boxes */
-function extractPartialStreams(input: Uint8Array): Uint8Array[] {
+export function extractPartialStreams(input: Uint8Array): Uint8Array[] {
   const partialStreams: Uint8Array[] = []
   let offset = 0
   while (offset < input.length) {
     const jxlpBox = findBox(input, 'jxlp', offset)
-    if (!jxlpBox) break
+    if (!jxlpBox || jxlpBox.size <= 0) break
     partialStreams.push(
       input.slice(jxlpBox.offset + 12, jxlpBox.offset + jxlpBox.size),
     )
